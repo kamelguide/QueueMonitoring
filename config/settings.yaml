@@ -1,0 +1,63 @@
+# Paramètres du pipeline. Chaque changement d'expérience = un seul paramètre à la fois,
+# comparé sur les mêmes vidéos de validation (méthode du cours).
+
+model:
+  weights: yolov8n.pt      # yolov8n.pt (rapide) ou yolov8s.pt (plus précis) — téléchargé automatiquement
+  device: auto             # auto | cpu | 0 (premier GPU)
+  imgsz: 640               # augmenter (960) si les personnes sont petites à l'image (caméra haute)
+  conf: 0.10               # seuil bas volontaire : ByteTrack exploite aussi les détections faibles
+  iou: 0.50                # seuil IoU du NMS (suppression des doublons) — à ne pas confondre avec conf
+  classes: [0]             # 0 = person dans COCO
+  half: true               # FP16 sur GPU (ignoré sur CPU)
+
+video:
+  vid_stride: 1            # traiter 1 image sur N (2 ou 3 si le matériel est trop lent)
+
+tracker:
+  config: config/bytetrack.yaml
+
+display:
+  trail_length: 30         # nombre de positions affichées dans la trajectoire
+
+queue:                     # phase 2 — appartenance à la file (diapo « queue member »)
+  min_dwell_s: 10          # temps minimal dans le polygone de la file
+  max_speed: 0.35          # vitesse max en hauteurs de corps / s (marche ~0,7-0,8)
+  speed_window_s: 3        # fenêtre de calcul de la vitesse
+  exit_grace_s: 2          # sortie brève du polygone tolérée
+  lost_grace_s: 3          # piste perdue (occlusion) encore comptée
+  relink_max_dist: 0.75    # reprise d'état après changement d'ID (en hauteurs de corps)
+  count_window_s: 15       # L_k = médiane sur cette fenêtre
+  min_served_dwell_s: 2    # file courte : servi avant 10 s compte comme "served" si >= 2 s en file
+  min_service_s: 5         # ... et s'il reste >= 5 s en zone caissier (un passant ne fait que traverser)
+
+estimation:                # phase 3 — débit de service et attente prédite
+  mu_prior_per_min: 1.0    # débit historique d'une caisse (clients / min) — à fixer avec le magasin
+  prior_strength: 3        # poids de l'historique, en nombre de clients observés équivalents
+  window_s: 600            # μ̂ = clients servis / minutes de caisse occupée sur 10 min
+  include_in_service: true # Ŵ = (L + client en caisse) / μ̂ ; false = formule de la diapo L / μ̂
+
+alerts:                    # phase 4 — diapo « Alert only when action is justified »
+  busy_L: 3                # BUSY : L >= 3 ...
+  busy_hold_s: 30          # ... pendant 30 s
+  critical_L: 5            # CRITICAL : L >= 5 ...
+  critical_wait_s: 300     # ... ou W >= 5 min ...
+  critical_hold_s: 60      # ... maintenu 60 s (diapo : 10 s ; réglé sur simulation, voir PROJET.md)
+  calm_hold_s: 30          # redescendre d'un niveau après 30 s sous le seuil
+  remind_after_s: 120      # REMIND : pas de confirmation après 2 min
+  cooldown_after_open_s: 300  # après une ouverture : 5 min sans nouvelle alerte
+  wait_source: predicted   # W comparé au seuil : predicted (Ŵ) | oldest | max
+  wait_min_L: 3            # critère W seulement si L >= 3 (évite les alertes dues à une chute de μ̂)
+  rebalance_gap: 2         # sans caisse fermée : orienter vers une caisse avec >= 2 clients de moins
+
+privacy:                   # phase 5 — visages floutés dans les démos et rapports (diapo vie privée)
+  blur_faces: true         # pixelisation de la tête (haut de chaque boîte personne)
+  head_ratio: 0.25         # part haute de la boîte considérée comme la tête
+  pixel_blocks: 6          # « gros pixels » sur la largeur de la tête (moins = plus anonyme)
+
+employees:                 # phase 7 — ne pas compter les employés (classifieur de tenue + vote par piste)
+  enabled: false           # true une fois un classifieur entraîné sur NOS vidéos
+  weights: null            # ex. runs/employees/essai/stage2/weights/best.pt
+  threshold: 0.5           # remplacé par le seuil choisi sur la validation (threshold.json)
+  every_n_frames: 5        # classer chaque piste toutes les 5 images traitées
+  min_votes: 3             # décision après 3 vignettes (bien avant les 10 s d'entrée en file)
+  max_votes: 15            # décision figée ensuite

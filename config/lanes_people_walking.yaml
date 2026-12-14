@@ -1,0 +1,16 @@
+# Zones de DÉMONSTRATION sur la vidéo publique people-walking (pas un vrai supermarché).
+# Caisse 1 : posée sur le groupe immobile (gauche) -> doit compter comme "file" en phase 2.
+# Caisse 2 : zone de passage au centre -> uniquement des passants, doit rester à 0 en phase 2.
+# Pour tracer vos propres zones : python scripts/draw_zones.py --source <video> --out config/lanes_xxx.yaml
+reference_size: [1920, 1080]
+lanes:
+- id: 1
+  name: Caisse 1
+  open: true
+  queue_polygon: [[290, 500], [560, 500], [560, 700], [290, 700]]
+  cashier_polygon: [[290, 420], [560, 420], [560, 500], [290, 500]]
+- id: 2
+  name: Caisse 2
+  open: true
+  queue_polygon: [[860, 380], [1220, 380], [1220, 720], [860, 720]]
+  cashier_polygon: [[860, 300], [1220, 300], [1220, 380], [860, 380]]

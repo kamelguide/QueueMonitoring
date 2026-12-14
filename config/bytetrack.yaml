@@ -1,0 +1,8 @@
+# ByteTrack (Ultralytics). Valeurs de départ, à régler sur la validation (MOTA / IDF1).
+tracker_type: bytetrack
+track_high_thresh: 0.25   # 1re association : détections fiables
+track_low_thresh: 0.10    # 2e association : détections faibles (personnes partiellement cachées)
+new_track_thresh: 0.25    # score minimal pour créer un nouvel identifiant
+track_buffer: 60          # nb d'images où une piste perdue est conservée (occlusions dans la file)
+match_thresh: 0.80        # seuil d'association (coût IoU)
+fuse_score: true

@@ -1,0 +1,15 @@
+# Phase 7 — BoT-SORT sans ReID (pour isoler l'effet de BoT-SORT seul).
+# Mêmes seuils que config/bytetrack.yaml : on ne change qu'un facteur à la fois.
+tracker_type: botsort
+track_high_thresh: 0.25
+track_low_thresh: 0.10
+new_track_thresh: 0.25
+track_buffer: 60           # ~2 s à 30 FPS
+match_thresh: 0.8
+fuse_score: true
+gmc_method: none           # caméra FIXE : pas de compensation de mouvement (gain de temps)
+proximity_thresh: 0.5      # IoU minimal pour comparer l'apparence
+appearance_thresh: 0.8     # similarité d'apparence minimale (cosinus) pour réassocier
+with_reid: false
+model: auto                # auto = signatures tirées du détecteur (presque gratuit)
+                           # ou yolo26n-reid.onnx (modèle ReID dédié, téléchargé)

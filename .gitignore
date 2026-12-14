@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+data/videos/
+*.pt
+*.db
+*.db-wal
+*.db-shm
+data/eval/sim/
+data/employees/

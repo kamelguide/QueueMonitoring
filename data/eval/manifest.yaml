@@ -1,0 +1,28 @@
+# Manifeste du jeu d'évaluation RÉEL (voir docs/GUIDE_DONNEES.md).
+# Vérifier :  python scripts/evaluate.py --manifest data/eval/manifest.yaml --check
+#
+# Règle anti-fuite : une session (même magasin, même jour, même caméra) dans UNE seule partie.
+# group_by: [session, site] impose en plus qu'un magasin entier soit dans une seule partie
+# (recommandé dès que vous avez au moins 3 magasins).
+group_by: session
+
+# Une entrée par vidéo. Chemins relatifs à la racine du projet.
+# Champs : id, split (train|val|test), session, site, lanes, path,
+#          scenarios (low_traffic, queue_growth, short_peaks, overload, lane_opening, imbalance,
+#                     passers_by, occlusion, groups, lane_switching, employees, lighting_shift),
+#          gt_mot (niveau 2), events_gt + lanes_gt (niveau 3), yolo_dir (niveau 1),
+#          warmup_s (début ignoré pour μ̂ et Ŵ), notes.
+videos: []
+#  - id: S1_20270110_cam1_a
+#    split: train
+#    session: S1_20270110_cam1
+#    site: S1
+#    path: data/videos/S1/S1_20270110_cam1_a.mp4
+#    lanes: config/lanes_S1_cam1.yaml
+#    scenarios: [queue_growth, lane_opening, passers_by]
+#    yolo_dir: data/eval/annotations/S1_20270110_cam1_a/yolo
+#    gt_mot: data/eval/annotations/S1_20270110_cam1_a/mot/gt/gt.txt
+#    events_gt: data/eval/annotations/S1_20270110_cam1_a/events_gt.csv
+#    lanes_gt: data/eval/annotations/S1_20270110_cam1_a/lanes_gt.csv
+#    warmup_s: 300
+#    notes: "pointe de 17 h ; caisse 2 ouverte à 17:12"

@@ -1,0 +1,15 @@
+# Zones de DÉMONSTRATION sur la vidéo publique subway (quai de métro, pas un supermarché).
+# Caisse 1 : ligne d'attente sur le quai, devant le train. "Zone caissier" = bord du quai
+#            devant les portes : y entrer = monter dans le train (équivalent de "servi").
+# Caisse 2 : allée de droite, surtout des passants.
+reference_size: [2160, 3840]
+lanes:
+- id: 1
+  name: Caisse 1
+  open: true
+  queue_polygon: [[1080, 1100], [1420, 1100], [1480, 2600], [1060, 2600]]
+  cashier_polygon: [[900, 1100], [1080, 1100], [1060, 2600], [780, 2600]]
+- id: 2
+  name: Caisse 2
+  open: true
+  queue_polygon: [[1450, 1300], [1950, 1300], [2100, 2600], [1500, 2600]]

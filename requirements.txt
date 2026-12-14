@@ -1,0 +1,12 @@
+# PyTorch avec CUDA (GPU NVIDIA) : installer d'abord
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# (sans GPU : pip install torch torchvision)
+ultralytics>=8.3
+lap>=0.5            # association de ByteTrack
+opencv-python>=4.9
+numpy
+pyyaml
+pandas
+streamlit           # interface (phase 5)
+pytest              # tests
+motmetrics>=1.4     # MOTA / IDF1 (phase 6)
